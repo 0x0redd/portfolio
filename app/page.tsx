@@ -215,7 +215,7 @@ export default function Home() {
                 ref={projectsScrollRef}
                 className="w-full overflow-x-auto overflow-y-visible pb-4 scrollbar-hide scroll-smooth"
               >
-                <div className="flex flex-col sm:flex-row justify-start items-center sm:items-start gap-4 mt-8 px-3 md:px-6 lg:px-12 md:min-w-max md:flex-nowrap">
+                <div className="mt-8 flex w-full flex-col items-stretch gap-4 px-3 sm:flex-row sm:items-start sm:px-6 md:min-w-max md:flex-nowrap lg:px-12">
                   {projects
                     .filter((project) => !project.featured)
                     .map((project) => (
@@ -228,7 +228,7 @@ export default function Home() {
         </LazySection>
 
         {/* Current Project Section */}
-        <LazySection>
+        {/* <LazySection>
           <section className=" px-5 md:px-10 lg:px-12">
             <Link href="/afcon">
               <div className="relative w-full h-[300px] md:h-[400px] lg:h-[500px] overflow-hidden rounded-lg group cursor-pointer">
@@ -248,7 +248,7 @@ export default function Home() {
               </div>
             </Link>
           </section>
-        </LazySection>
+        </LazySection> */}
 
         <LazySection>
           <NumbersSection />

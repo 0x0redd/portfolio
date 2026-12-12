@@ -2,10 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import type { UnsplashProfilePayload } from "@/lib/unsplash";
 
 type StatItem = {
   label: string;
@@ -14,15 +12,52 @@ type StatItem = {
   href?: string;
 };
 
-function formatCount(value: number): string {
-  if (value >= 1_000_000) {
-    return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
-  }
-  if (value >= 1_000) {
-    return `${(value / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
-  }
-  return value.toLocaleString("en-US");
-}
+const PROFILE = {
+  name: "othmane ferrah",
+  username: "0x0red",
+  location: "MOROCCO",
+  forHire: true,
+  profileUrl: "https://unsplash.com/@0x0red",
+  profileImage: "/Pined/IMG_9846-Pano.jpg",
+};
+
+const STATS: StatItem[] = [
+  {
+    label: "Unsplash views",
+    value: "16.6M",
+    hint: "Total impressions across published photos.",
+    href: PROFILE.profileUrl,
+  },
+  {
+    label: "Unsplash downloads",
+    value: "94.5K",
+    hint: "Free downloads by creators worldwide.",
+    href: PROFILE.profileUrl,
+  },
+  {
+    label: "Photos published",
+    value: "909",
+    hint: "Free photos shared on Unsplash.",
+    href: PROFILE.profileUrl,
+  },
+  {
+    label: "Photo likes",
+    value: "5.4K",
+    hint: "Community appreciation across the library.",
+    href: PROFILE.profileUrl,
+  },
+  {
+    label: "Collections",
+    value: "4",
+    hint: "Curated sets of work on Unsplash.",
+    href: PROFILE.profileUrl,
+  },
+  {
+    label: "Portfolio visits",
+    value: "2.3K",
+    hint: "People who explored this site.",
+  },
+];
 
 function StatCard({ stat, index }: { stat: StatItem; index: number }) {
   const content = (
@@ -62,94 +97,9 @@ function StatCard({ stat, index }: { stat: StatItem; index: number }) {
   return content;
 }
 
-type StatsPayload = UnsplashProfilePayload & { siteViews?: number };
-
 export function NumbersSection() {
-  const [profile, setProfile] = useState<StatsPayload | null>(null);
-  const [siteViews, setSiteViews] = useState<number | null>(null);
-
-  useEffect(() => {
-    fetch("/api/stats")
-      .then((res) => res.json())
-      .then((data: StatsPayload) => {
-        setProfile(data);
-        if (typeof data.siteViews === "number") {
-          setSiteViews(data.siteViews);
-        }
-      })
-      .catch(() => {
-        setProfile(null);
-        setSiteViews(null);
-      });
-  }, []);
-
-  const profileUrl = profile?.profileUrl;
-  const stats: StatItem[] = [];
-
-  if (profile?.stats) {
-    stats.push(
-      {
-        label: "Unsplash views",
-        value: formatCount(profile.stats.views),
-        hint: "Total impressions across published photos.",
-        href: profileUrl,
-      },
-      {
-        label: "Unsplash downloads",
-        value: formatCount(profile.stats.downloads),
-        hint: "Free downloads by creators worldwide.",
-        href: profileUrl,
-      }
-    );
-  }
-
-  if (profile) {
-    stats.push(
-      {
-        label: "Photos published",
-        value: formatCount(profile.totalPhotos),
-        hint: "Free photos shared on Unsplash.",
-        href: profileUrl,
-      },
-      {
-        label: "Photo likes",
-        value: formatCount(profile.totalLikes),
-        hint: "Community appreciation across the library.",
-        href: profileUrl,
-      },
-      {
-        label: "Collections",
-        value: formatCount(profile.totalCollections),
-        hint: "Curated sets of work on Unsplash.",
-        href: profileUrl,
-      }
-    );
-  }
-
-  if (siteViews !== null) {
-    stats.push({
-      label: "Portfolio visits",
-      value: formatCount(siteViews),
-      hint: "People who explored this site.",
-    });
-  }
-
   return (
     <section className="relative w-full overflow-hidden py-8 md:py-12" aria-label="By the numbers">
-      {profile?.coverImage && (
-        <div className="pointer-events-none absolute inset-0">
-          <Image
-            src={profile.coverImage}
-            alt=""
-            fill
-            className="object-cover opacity-20 blur-2xl scale-110"
-            sizes="100vw"
-            aria-hidden="true"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#111111] via-[#111111]/90 to-[#111111]" />
-        </div>
-      )}
-
       <div className="container relative mx-auto px-3 md:px-6 lg:px-12">
         <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div className="max-w-3xl">
@@ -159,57 +109,39 @@ export function NumbersSection() {
             <h2 className="text-5xl font-light text-white md:text-7xl lg:text-8xl">
               By the Numbers
             </h2>
-            {profile && (
-              <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-white/60">
-                {profile.profileImage && (
-                  <Image
-                    src={profile.profileImage}
-                    alt={profile.name}
-                    width={40}
-                    height={40}
-                    className="h-10 w-10 rounded-full object-cover"
-                  />
-                )}
-                <span className="capitalize text-white/80">{profile.name}</span>
-                {profile.location && <span>· {profile.location}</span>}
-                {profile.forHire && (
-                  <span className="rounded-full border border-white/15 px-3 py-1 text-xs uppercase tracking-[0.18em] text-white/70">
-                    Available for hire
-                  </span>
-                )}
-              </div>
-            )}
+            <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-white/60">
+              <Image
+                src={PROFILE.profileImage}
+                alt={PROFILE.name}
+                width={40}
+                height={40}
+                className="h-10 w-10 rounded-full object-cover"
+              />
+              <span className="capitalize text-white/80">{PROFILE.name}</span>
+              <span>· {PROFILE.location}</span>
+              {PROFILE.forHire && (
+                <span className="rounded-full border border-white/15 px-3 py-1 text-xs uppercase tracking-[0.18em] text-white/70">
+                  Available for hire
+                </span>
+              )}
+            </div>
           </div>
-          {profile && (
-            <Link
-              href={profile.profileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-white/80 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
-            >
-              @{profile.username} on Unsplash
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          )}
+          <Link
+            href={PROFILE.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm text-white/80 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
+          >
+            @{PROFILE.username} on Unsplash
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
 
-        {!profile ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, index) => (
-              <div
-                key={index}
-                className="h-40 animate-pulse rounded-2xl bg-white/5"
-                aria-hidden="true"
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {stats.map((stat, index) => (
-              <StatCard key={stat.label} stat={stat} index={index} />
-            ))}
-          </div>
-        )}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {STATS.map((stat, index) => (
+            <StatCard key={stat.label} stat={stat} index={index} />
+          ))}
+        </div>
       </div>
     </section>
   );

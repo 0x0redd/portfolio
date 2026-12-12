@@ -36,7 +36,7 @@ export function ProjectCard({
     mass: 0.2,
   };
 
-  const cardClassName = `relative block h-[350px] w-full max-w-[290px] overflow-hidden rounded-xl group ${
+  const cardClassName = `relative block w-full overflow-hidden rounded-xl group aspect-[3/4] sm:aspect-auto sm:h-[350px] sm:w-[290px] sm:max-w-[290px] sm:shrink-0 ${
     available ? "" : "cursor-not-allowed"
   } ${className ?? ""}`;
 
@@ -57,7 +57,7 @@ export function ProjectCard({
           src={image}
           alt={title}
           fill
-          sizes="290px"
+          sizes="(max-width: 640px) 100vw, 290px"
           className="select-none object-cover"
         />
       </motion.div>
